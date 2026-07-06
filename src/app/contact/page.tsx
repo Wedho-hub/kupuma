@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 const contactInfo = [
-  { icon: "📞", label: "24/7 Helpline", value: "+27 (0) 00 000 0000", href: "tel:+27000000000" },
-  { icon: "💬", label: "WhatsApp", value: "+27 (0) 00 000 0000", href: "https://wa.me/27000000000" },
+  { icon: "📞", label: "24/7 Helpline", value: "+27 66 527 0857", href: "tel:+27665270857" },
+  { icon: "💬", label: "WhatsApp", value: "+27 66 527 0857", href: "https://wa.me/27665270857" },
   { icon: "📧", label: "Email", value: "care@kupuma.co.za", href: "mailto:care@kupuma.co.za" },
   { icon: "📍", label: "Based In", value: "Western Cape, South Africa", href: null },
 ];

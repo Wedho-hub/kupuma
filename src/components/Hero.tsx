@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
 
 export default function Hero() {
@@ -15,7 +16,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div className="max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -76,6 +77,31 @@ export default function Hero() {
             No policy? No problem. Flexible plans are always available.
           </motion.p>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="hidden lg:block relative"
+        >
+          <div className="relative aspect-4/5 rounded-3xl overflow-hidden border border-gold/20 shadow-2xl">
+            <Image
+              src="/assets/rangeRoverHearse.jpeg"
+              alt="A dignified Kupuma hearse, ready for a respectful final journey"
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 0px"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-linear-to-t from-deep/70 via-deep/0 to-deep/10" />
+            <div className="absolute bottom-5 left-5 right-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-4">
+              <p className="text-gold text-xs font-semibold uppercase tracking-widest">Our Fleet</p>
+              <p className="text-cream text-sm mt-1 leading-snug">
+                Dignified, well-maintained vehicles for every journey home.
+              </p>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

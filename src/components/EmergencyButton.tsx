@@ -23,18 +23,10 @@ export default function EmergencyButton() {
             </p>
             <div className="flex flex-col gap-2">
               <a
-                href="tel:+27000000000"
+                href="tel:+27665270857"
                 className="flex items-center justify-center gap-2 bg-gold text-deep font-semibold text-sm py-2.5 rounded-full hover:bg-gold-light transition-colors"
               >
                 Call Now
-              </a>
-              <a
-                href="https://wa.me/27000000000"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-cream font-semibold text-sm py-2.5 rounded-full hover:bg-white/20 transition-colors"
-              >
-                WhatsApp Us
               </a>
             </div>
           </motion.div>

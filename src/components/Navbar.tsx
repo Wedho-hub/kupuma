@@ -65,7 +65,7 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href="tel:+27000000000"
+            href="tel:+27665270857"
             className="bg-gold hover:bg-gold-light text-deep text-sm font-bold px-5 py-2.5 rounded-full transition-colors duration-300 shadow-sm"
           >
             Call Now
@@ -114,7 +114,7 @@ export default function Navbar() {
                 </motion.div>
               ))}
               <Link
-                href="tel:+27000000000"
+                href="tel:+27665270857"
                 onClick={() => setMenuOpen(false)}
                 className="mt-5 bg-gold hover:bg-gold-light text-deep text-center font-bold px-5 py-3 rounded-full transition-colors"
               >

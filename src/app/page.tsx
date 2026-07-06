@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Hero from "@/components/Hero";
 import SectionHeading from "@/components/SectionHeading";
 import ServiceCard from "@/components/ServiceCard";
@@ -25,6 +26,27 @@ const stats = [
   { value: 24, suffix: "/7", label: "Always Available" },
 ];
 
+const fleet = [
+  {
+    src: "/assets/rangeRoverHearse.jpeg",
+    alt: "A dignified Kupuma hearse used for respectful final journeys",
+    title: "Dignified Hearse Fleet",
+    description: "Premium, well-presented vehicles that honour your loved one on their final journey.",
+  },
+  {
+    src: "/assets/toyotaQuantam.jpeg",
+    alt: "A Kupuma transport vehicle used for removals and repatriation",
+    title: "Prompt, Professional Transport",
+    description: "Reliable vehicles on call day and night for removal, local transfer, and repatriation.",
+  },
+  {
+    src: "/assets/storage.webp",
+    alt: "A secure, temperature-controlled mortuary storage facility",
+    title: "Secure, Monitored Storage",
+    description: "Clean, temperature-controlled storage for as long as your family needs.",
+  },
+];
+
 const values = [
   "Treated with the same dignity we would want for our own family",
   "Transparent pricing with no hidden costs",
@@ -49,6 +71,38 @@ export default function HomePage() {
                 </div>
                 <div className="text-xs md:text-sm text-cream/70 mt-2 tracking-wide">{stat.label}</div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Fleet & facilities */}
+      <section className="py-24 bg-cream">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="See For Yourself"
+            title="Our Fleet & Facilities"
+            description="Real vehicles and facilities we use every day — so you know exactly who is caring for your loved one."
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {fleet.map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.1}>
+                <div className="bg-white border border-deep/10 rounded-2xl overflow-hidden hover:border-gold hover:shadow-md transition-all duration-300 h-full">
+                  <div className="relative aspect-4/3">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-serif font-semibold text-deep text-lg mb-1.5">{item.title}</h3>
+                    <p className="text-ink/60 text-sm leading-relaxed">{item.description}</p>
+                  </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -246,7 +300,7 @@ export default function HomePage() {
                 Contact Kupuma
               </Link>
               <Link
-                href="tel:+27000000000"
+                href="tel:+27665270857"
                 className="border-2 border-deep text-deep font-semibold px-10 py-4 rounded-full hover:bg-deep hover:text-cream transition-colors duration-300 text-lg"
               >
                 Call 24/7 Helpline

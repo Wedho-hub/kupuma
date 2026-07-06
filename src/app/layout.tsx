@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EmergencyButton from "@/components/EmergencyButton";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const heading = Playfair_Display({
   variable: "--font-heading",
@@ -36,6 +37,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <EmergencyButton />
+        <WhatsAppButton />
       </body>
     </html>
   );

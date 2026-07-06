@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
@@ -114,6 +115,50 @@ export default function ServicesPage() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 bg-cream">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Behind the Scenes"
+            title="The Vehicles & Facility Your Loved One Is Entrusted To"
+            description="Removal, storage, and transport are carried out with real, well-maintained vehicles and a secure, monitored facility."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Reveal>
+              <div className="relative aspect-4/3 rounded-2xl overflow-hidden border border-deep/10">
+                <Image
+                  src="/assets/toyotaQuantam.jpeg"
+                  alt="Kupuma transport vehicle used for removal and repatriation"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-deep/70 via-deep/0 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-cream">
+                  <p className="text-gold text-xs font-semibold uppercase tracking-widest">Removal & Transport</p>
+                  <p className="text-sm mt-1">Prompt, respectful collection, any hour of the day.</p>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="relative aspect-4/3 rounded-2xl overflow-hidden border border-deep/10">
+                <Image
+                  src="/assets/storage.webp"
+                  alt="Secure, temperature-controlled mortuary storage facility"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-deep/70 via-deep/0 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-cream">
+                  <p className="text-gold text-xs font-semibold uppercase tracking-widest">Mortuary Storage</p>
+                  <p className="text-sm mt-1">Secure, temperature-controlled, and monitored around the clock.</p>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

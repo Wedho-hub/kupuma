@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
@@ -83,9 +84,16 @@ export default function RepatriationPage() {
               </ul>
             </Reveal>
             <Reveal delay={0.15}>
-              <div className="bg-deep rounded-3xl p-10 text-cream text-center">
-                <div className="text-5xl mb-5">✈️</div>
-                <p className="font-serif text-xl leading-relaxed">
+              <div className="relative aspect-4/5 rounded-3xl overflow-hidden border border-deep/10 shadow-lg">
+                <Image
+                  src="/assets/rangeRoverHearse.jpeg"
+                  alt="A dignified Kupuma hearse used for long-distance repatriation journeys"
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-deep/80 via-deep/10 to-transparent" />
+                <p className="absolute bottom-6 left-6 right-6 font-serif text-xl leading-relaxed text-cream">
                   &ldquo;Distance should never stand between a family and a proper goodbye.&rdquo;
                 </p>
               </div>
