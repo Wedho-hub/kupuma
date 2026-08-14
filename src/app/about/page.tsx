@@ -3,6 +3,8 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
+import { LogoLockup } from "@/components/Logo";
+import { hearse } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "About Kupuma | Compassionate Funeral & Repatriation Care",
@@ -24,6 +26,7 @@ export default function AboutPage() {
         eyebrow="About Us"
         title="Why We Built Kupuma"
         description="Kupuma is a Chewa word meaning 'to rest from work.' It is also a promise — that when you are carrying the heaviest thing a person can carry, we will carry the rest."
+        photo={hearse}
       />
 
       <section className="py-24 bg-cream">
@@ -50,10 +53,9 @@ export default function AboutPage() {
               </div>
             </Reveal>
             <Reveal delay={0.15}>
-              <div className="bg-deep rounded-3xl p-10 md:p-12 text-cream text-center">
-                <div className="text-5xl mb-6">🕊️</div>
-                <p className="font-serif text-2xl leading-snug">Kupuma</p>
-                <p className="text-gold text-sm uppercase tracking-[0.3em] mt-2">to rest from work</p>
+              <div className="rounded-3xl bg-deep p-10 text-center text-cream md:p-12">
+                <LogoLockup tone="light" width={240} className="mx-auto" />
+                <p className="text-gold text-sm uppercase tracking-[0.3em] mt-6">to rest from work</p>
                 <p className="text-cream/60 text-sm mt-6 leading-relaxed">
                   A Chewa phrase carried into a promise — for every family we serve in the Western Cape and across
                   the SADC region.

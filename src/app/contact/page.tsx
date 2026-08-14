@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
+import { LogoMark } from "@/components/Logo";
+import { van } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Contact Kupuma | 24/7 Funeral & Repatriation Support",
@@ -30,6 +32,7 @@ export default async function ContactPage({
         eyebrow="Contact Us"
         title="We Are Here, Day or Night"
         description="There is no wrong way to reach out. Whether this is an emergency or you are planning ahead, we will meet you where you are."
+        photo={van}
       />
 
       <section className="py-20 bg-cream">
@@ -63,7 +66,10 @@ export default async function ContactPage({
               </div>
 
               <div className="bg-deep rounded-2xl p-6 text-cream mt-6">
-                <p className="font-semibold mb-1.5">🕊️ A Gentle Reminder</p>
+                <p className="mb-1.5 flex items-center gap-2.5 font-semibold">
+                  <LogoMark tone="light" className="h-7 w-7" sizes="28px" />
+                  A Gentle Reminder
+                </p>
                 <p className="text-cream/70 text-sm leading-relaxed">
                   You do not need to have all the answers before you call. We will ask the right questions and
                   guide you, one step at a time.

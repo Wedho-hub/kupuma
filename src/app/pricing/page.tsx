@@ -4,6 +4,8 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import PricingCard from "@/components/PricingCard";
 import Reveal from "@/components/Reveal";
+import { LogoMark } from "@/components/Logo";
+import { storage } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Pricing & Flexible Plans | Kupuma",
@@ -36,6 +38,7 @@ export default function PricingPage() {
         eyebrow="Pricing"
         title="Honest Pricing, Built to Flex"
         description="Every family's situation is different. These packages are a starting point — we will always work with you to find a fair way forward."
+        photo={storage}
       />
 
       {/* Packages */}
@@ -104,7 +107,7 @@ export default function PricingPage() {
       <section id="no-policy" className="py-24 bg-deep text-cream scroll-mt-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Reveal>
-            <span className="text-4xl">🤲</span>
+            <LogoMark tone="light" className="mx-auto h-14 w-14" sizes="56px" />
             <h2 className="font-serif text-3xl md:text-4xl font-semibold mt-5">
               No Funeral Policy? Here Is How We Make It Work.
             </h2>

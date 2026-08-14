@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { LogoMark } from "./Logo";
 
 const leftLinks = [
   { href: "/services", label: "Services" },
@@ -47,11 +48,19 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <Link href="/" className="flex flex-col items-center mx-auto md:mx-0 shrink-0">
-          <span className={`font-serif text-2xl md:text-3xl tracking-wide transition-colors duration-300 ${textColor}`}>
-            Kupuma
+        <Link
+          href="/"
+          data-tone={scrolled ? "dark" : "light"}
+          className="group/logo flex items-center gap-3 mx-auto md:mx-0 shrink-0"
+          aria-label="Kupuma Funeral Services — home"
+        >
+          <LogoMark tone="auto" priority className="h-10 w-10 md:h-13 md:w-13" sizes="56px" />
+          <span className="flex flex-col leading-none">
+            <span className={`font-serif text-2xl md:text-3xl tracking-wide transition-colors duration-300 ${textColor}`}>
+              Kupuma
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.35em] text-gold mt-1">Rest from Work</span>
           </span>
-          <span className="text-[10px] uppercase tracking-[0.35em] text-gold mt-0.5">Rest from Work</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 flex-1 justify-end">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoLockup } from "./Logo";
 
 const quickLinks = [
   { href: "/services", label: "Our Services" },
@@ -32,10 +33,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div className="md:col-span-2">
-            <div className="flex items-baseline gap-2">
-              <span className="font-serif text-3xl text-cream">Kupuma</span>
-              <span className="text-[10px] uppercase tracking-[0.35em] text-gold">Rest from Work</span>
-            </div>
+            <LogoLockup tone="light" width={168} className="-ml-1" />
+            <p className="mt-2 text-[10px] uppercase tracking-[0.35em] text-gold">Rest from Work</p>
             <p className="text-sm leading-relaxed mt-4 max-w-sm text-cream/70">
               Gentle, dignified funeral care for families across the Western Cape — and a steady hand for
               repatriation across South Africa and the SADC region. Whether or not there is a policy in place,

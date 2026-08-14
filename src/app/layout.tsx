@@ -17,12 +17,29 @@ const body = Nunito_Sans({
   subsets: ["latin"],
 });
 
+const description =
+  "Kupuma means 'to rest from work' — gentle, dignified funeral support for families across the Western Cape. Documentation, removal & storage, embalming, cremation, repatriation across SADC borders, and flexible care even without a policy.";
+
 export const metadata: Metadata = {
+  // Set NEXT_PUBLIC_SITE_URL in production so social cards resolve to absolute URLs.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "Kupuma | Compassionate Funeral & Repatriation Care, Western Cape",
-  description:
-    "Kupuma means 'to rest from work' — gentle, dignified funeral support for families across the Western Cape. Documentation, removal & storage, embalming, cremation, repatriation across SADC borders, and flexible care even without a policy.",
+  description,
   keywords:
     "funeral services Western Cape, repatriation, SADC repatriation, no funeral policy, embalming, cremation, coffin casket, undertaker Cape Town",
+  openGraph: {
+    // The image comes from src/app/opengraph-image.png automatically.
+    title: "Kupuma Funeral Services | Western Cape & SADC Repatriation",
+    description,
+    siteName: "Kupuma Funeral Services",
+    locale: "en_ZA",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kupuma Funeral Services",
+    description,
+  },
 };
 
 export default function RootLayout({

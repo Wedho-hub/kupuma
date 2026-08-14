@@ -4,6 +4,7 @@ import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
+import { trailer, van } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Repatriation Services | Kupuma",
@@ -46,6 +47,7 @@ export default function RepatriationPage() {
         eyebrow="Repatriation"
         title="Bringing Your Loved One Home"
         description="Whether home is two provinces away or across a border, we manage the full journey — documentation, embalming, transport, and handover."
+        photo={van}
       >
         <div className="flex flex-col sm:flex-row gap-4 mt-8">
           <Link
@@ -84,15 +86,18 @@ export default function RepatriationPage() {
               </ul>
             </Reveal>
             <Reveal delay={0.15}>
-              <div className="relative aspect-4/5 rounded-3xl overflow-hidden border border-deep/10 shadow-lg">
+              {/* 5:4 is the photograph's native frame, so the trailer — the whole
+                  point of the picture on this page — isn't cropped out */}
+              <div className="relative aspect-5/4 overflow-hidden rounded-3xl border border-deep/10 shadow-lg">
                 <Image
-                  src="/assets/rangeRoverHearse.jpeg"
-                  alt="A dignified Kupuma hearse used for long-distance repatriation journeys"
+                  src={trailer.image}
+                  alt={trailer.alt}
                   fill
+                  placeholder="blur"
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-deep/80 via-deep/10 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-deep/85 via-deep/15 to-transparent" />
                 <p className="absolute bottom-6 left-6 right-6 font-serif text-xl leading-relaxed text-cream">
                   &ldquo;Distance should never stand between a family and a proper goodbye.&rdquo;
                 </p>

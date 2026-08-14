@@ -7,6 +7,9 @@ import PricingCard from "@/components/PricingCard";
 import Testimonials from "@/components/Testimonials";
 import Counter from "@/components/Counter";
 import Reveal from "@/components/Reveal";
+import FleetGallery from "@/components/FleetGallery";
+import { LogoMark } from "@/components/Logo";
+import { trailer } from "@/lib/media";
 
 const services = [
   { icon: "📋", title: "Documentation Assistance", description: "We help you navigate death certificates, permits, and paperwork — explained simply, step by step." },
@@ -24,27 +27,6 @@ const stats = [
   { value: 15, suffix: "+", label: "Years Combined Experience" },
   { value: 6, suffix: "", label: "SADC Countries Served" },
   { value: 24, suffix: "/7", label: "Always Available" },
-];
-
-const fleet = [
-  {
-    src: "/assets/rangeRoverHearse.jpeg",
-    alt: "A dignified Kupuma hearse used for respectful final journeys",
-    title: "Dignified Hearse Fleet",
-    description: "Premium, well-presented vehicles that honour your loved one on their final journey.",
-  },
-  {
-    src: "/assets/toyotaQuantam.jpeg",
-    alt: "A Kupuma transport vehicle used for removals and repatriation",
-    title: "Prompt, Professional Transport",
-    description: "Reliable vehicles on call day and night for removal, local transfer, and repatriation.",
-  },
-  {
-    src: "/assets/storage.webp",
-    alt: "A secure, temperature-controlled mortuary storage facility",
-    title: "Secure, Monitored Storage",
-    description: "Clean, temperature-controlled storage for as long as your family needs.",
-  },
 ];
 
 const values = [
@@ -82,29 +64,9 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="See For Yourself"
             title="Our Fleet & Facilities"
-            description="Real vehicles and facilities we use every day — so you know exactly who is caring for your loved one."
+            description="Real vehicles and a real facility, photographed as they are — so you know exactly who is caring for your loved one."
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {fleet.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.1}>
-                <div className="bg-white border border-deep/10 rounded-2xl overflow-hidden hover:border-gold hover:shadow-md transition-all duration-300 h-full">
-                  <div className="relative aspect-4/3">
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-serif font-semibold text-deep text-lg mb-1.5">{item.title}</h3>
-                    <p className="text-ink/60 text-sm leading-relaxed">{item.description}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <FleetGallery />
         </div>
       </section>
 
@@ -133,10 +95,16 @@ export default function HomePage() {
       </section>
 
       {/* No policy reassurance */}
-      <section className="relative py-24 bg-[#f4ead8] overflow-hidden">
+      <section className="relative isolate py-24 bg-[#f4ead8] overflow-hidden">
+        {/* The emblem, not the lockup — a circle bleeds off the edge cleanly,
+            where a cropped wordmark just looks like a mistake. */}
+        <LogoMark
+          className="pointer-events-none absolute -right-20 -top-20 -z-10 hidden h-140 w-140 opacity-[0.07] lg:block"
+          sizes="560px"
+        />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
           <Reveal>
-            <span className="text-4xl">🤲</span>
+            <LogoMark className="mx-auto h-14 w-14" sizes="56px" />
             <h2 className="font-serif text-3xl md:text-4xl font-semibold text-deep mt-5">
               No Funeral Policy? You Are Still Not Alone.
             </h2>
@@ -187,8 +155,13 @@ export default function HomePage() {
               </ul>
             </Reveal>
             <Reveal delay={0.15}>
-              <div className="bg-deep rounded-3xl p-10 md:p-12 text-cream">
-                <div className="text-5xl mb-6">🕊️</div>
+              <div className="relative isolate overflow-hidden rounded-3xl bg-deep p-10 text-cream md:p-12">
+                <LogoMark
+                  tone="light"
+                  className="pointer-events-none absolute -bottom-10 -right-8 -z-10 h-56 w-56 opacity-10"
+                  sizes="224px"
+                />
+                <LogoMark tone="light" className="mb-6 h-14 w-14" sizes="56px" />
                 <blockquote className="font-serif text-xl leading-relaxed">
                   &ldquo;Kupuma — to rest from work. Our promise is simple: let us carry the logistics, so you can
                   carry each other.&rdquo;
@@ -201,7 +174,18 @@ export default function HomePage() {
       </section>
 
       {/* Repatriation teaser */}
-      <section className="py-24 bg-deep text-cream">
+      <section className="relative isolate overflow-hidden py-24 bg-deep text-cream">
+        <Image
+          src={trailer.image}
+          alt=""
+          aria-hidden="true"
+          fill
+          placeholder="blur"
+          sizes="100vw"
+          className="-z-10 object-cover object-center"
+        />
+        <div className="absolute inset-0 -z-10 bg-deep/85" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-deep via-transparent to-deep" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <SectionHeading
             eyebrow="Repatriation"

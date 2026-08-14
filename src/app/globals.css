@@ -2,14 +2,13 @@
 
 :root {
   --background: #faf6ee;
-  --foreground: #20302d;
-  --deep: #16302c;
-  --deep-light: #1f4541;
-  --gold: #c89a4d;
-  --gold-light: #e0bd7c;
-  --sage: #8aa399;
+  --foreground: #1a2f47;
+  --deep: #142943;
+  --deep-light: #24476c;
+  --gold: #c9a876;
+  --gold-light: #e6c592;
   --cream: #faf6ee;
-  --ink: #20302d;
+  --ink: #1a2f47;
 }
 
 @theme inline {
@@ -19,7 +18,6 @@
   --color-deep-light: var(--deep-light);
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
-  --color-sage: var(--sage);
   --color-cream: var(--cream);
   --color-ink: var(--ink);
   --font-sans: var(--font-body);
@@ -76,4 +74,58 @@ html {
 
 .animate-gentle-pulse {
   animation: gentle-pulse 3.2s ease-in-out infinite;
+}
+
+/* A very slow drift across the hero photograph — present, but never restless. */
+@keyframes ken-burns {
+  0%   { transform: scale(1.06) translate3d(0, 0, 0); }
+  100% { transform: scale(1.16) translate3d(-1.5%, -1%, 0); }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Rings echoing the emblem's circle, turning too slowly to distract. */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 50s linear infinite;
+}
+
+@keyframes spin-slow-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow-reverse 65s linear infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50% { opacity: 0.9; transform: scale(1); }
+}
+
+.animate-twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-float-soft,
+  .animate-gentle-pulse,
+  .animate-pulse-ring,
+  .animate-pulse-ring-whatsapp,
+  .animate-spin-slow,
+  .animate-spin-slow-reverse,
+  .animate-twinkle {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }
